@@ -1,0 +1,196 @@
+{
+  "term_mapping": {
+    "компас": "compass",
+    "карта": "treasure map",
+    "меч": "cutlass",
+    "пистолет": "flintlock pistol",
+    "подзорная труба": "spyglass",
+    "аптечка": "medicine kit",
+    "инструменты": "ship repair tools",
+    "навигация": "navigation",
+    "фехтование": "swordsmanship",
+    "артиллерия": "artillery",
+    "харизма": "charisma",
+    "поиск сокровищ": "treasure hunting",
+    "медицина": "medicine",
+    "ремонт корабля": "ship repair",
+    "золото": "gold coins",
+    "артефакт": "ancient artifact",
+    "драгоценности": "precious gems",
+    "пряности": "rare spices",
+    "сундук": "sunken treasure"
+  },
+  "patterns": [
+    {
+      "regex": "Кто из пиратов - капитан '([^']+)'\\?",
+      "query_template": "ship_captain('{0}', Captain)",
+      "success": "Капитан '{input}': {results}.",
+      "failure": "Корабль '{input}' не найден или у него нет капитана."
+    },
+    {
+      "regex": "Какие пираты находятся на ([\\w\\s']+)[\\?\\.]",
+      "query_template": "located_at(Pirate, '{0}')",
+      "success": "На {input} находятся: {results}.",
+      "failure": "На {input} никого нет."
+    },
+    {
+      "regex": "Кто умеет ([\\w\\s']+)[\\?\\.]",
+      "query_template": "has_skill(Pirate, '{0}')",
+      "success": "Умеют '{input}': {results}.",
+      "failure": "Никто не умеет '{input}'.",
+      "translate": true
+    },
+    {
+      "regex": "Кто может атаковать корабли\\?",
+      "query_template": "can_attack_ship(Pirate)",
+      "success": "Могут атаковать корабли: {results}.",
+      "failure": "Ни один пират не может атаковать корабли."
+    },
+    {
+      "regex": "Где лежат ([\\w\\s']+)[\\?\\.]",
+      "query_template": "island_has_treasure(Island, '{0}')",
+      "success": "{input} находятся на: {results}.",
+      "failure": "{input} нигде не найдены.",
+      "translate": true
+    },
+    {
+      "regex": "Какие острова безопасны для ([\\w\\s']+)[\\?\\.]",
+      "query_template": "safe_island_for_pirate('{0}', Island)",
+      "success": "Безопасные острова для {input}: {results}.",
+      "failure": "Для {input} нет безопасных островов."
+    },
+    {
+      "regex": "Кто враг ([\\w\\s']+)[\\?\\.]",
+      "query_template": "rival('{0}', Pirate)",
+      "success": "Враги {input}: {results}.",
+      "failure": "У {input} нет врагов."
+    },
+    {
+      "regex": "Кто - союзник ([\\w\\s']+)[\\?\\.]",
+      "query_template": "ally('{0}', Pirate)",
+      "success": "Союзники {input}: {results}.",
+      "failure": "У {input} нет союзников."
+    },
+    {
+      "regex": "У кого есть ([\\w\\s']+)[\\?\\.]",
+      "query_template": "owns(Pirate, '{0}')",
+      "success": "{input} есть у: {results}.",
+      "failure": "{input} ни у кого нет.",
+      "translate": true
+    },
+    {
+      "regex": "Кто владеет ([\\w\\s']+)[\\?\\.]",
+      "query_template": "owns(Pirate, '{0}')",
+      "success": "{input} есть у: {results}.",
+      "failure": "{input} ни у кого нет.",
+      "translate": true
+    },
+    {
+      "regex": "Какие пираты готовы к плаванию\\?",
+      "query_template": "ready_for_voyage(Pirate)",
+      "success": "Готовы к плаванию: {results}.",
+      "failure": "Никто не готов к плаванию."
+    },
+    {
+      "regex": "На каких островах есть сокровища\\?",
+      "query_template": "island_has_treasure(Island, Treasure)",
+      "success": "Сокровища есть на островах: {results}.",
+      "failure": "Сокровищ нигде нет."
+    },
+    {
+      "regex": "Какие острова прокляты\\?",
+      "query_template": "island_danger(Island, 'cursed')",
+      "success": "Проклятые острова: {results}.",
+      "failure": "Проклятых островов нет."
+    },
+    {
+      "regex": "Какой корабль пришвартован в ([\\w\\s']+)[\\?\\.]",
+      "query_template": "ship_anchored_at(Ship, '{0}')",
+      "success": "В {input} пришвартован: {results}.",
+      "failure": "В {input} нет кораблей."
+    },
+    {
+      "regex": "Есть ли на ([\\w\\s']+) другие пираты\\?",
+      "query_template": "located_at(Pirate, '{0}')",
+      "success": "На {input} находятся: {results}.",
+      "failure": "На {input} пиратов нет."
+    },
+    {
+      "regex": "Кто не умеет ([\\w\\s']+)[\\?\\.]",
+      "query_template": "pirate(Pirate), \\+ has_skill(Pirate, '{0}')",
+      "success": "Не умеют '{input}': {results}.",
+      "failure": "Все пираты умеют '{input}'.",
+      "translate": true
+    },
+    {
+      "regex": "Где находится ([\\w\\s']+)[\\?\\.]",
+      "query_template": "located_at('{0}', Island)",
+      "success": "{input} находится на: {results}.",
+      "failure": "Местоположение {input} неизвестно."
+    },
+    {
+      "regex": "Какие сокровища на ([\\w\\s']+)[\\?\\.]",
+      "query_template": "island_has_treasure('{0}', Treasure)",
+      "success": "На {input} лежат: {results}.",
+      "failure": "На {input} сокровищ нет."
+    },
+    {
+      "regex": "Кто - потенциальный союзник ([\\w\\s']+)[\\?\\.]",
+      "query_template": "potential_mission_allies('{0}', Ally, Island)",
+      "success": "Потенциальные союзники {input}: {results}.",
+      "failure": "Потенциальных союзников нет."
+    },
+    {
+      "regex": "Есть ли у ([\\w\\s']+) доступ к сокровищам\\?",
+      "query_template": "available_treasures_for_pirate('{0}', Island, Treasure)",
+      "success": "У {input} есть доступ к сокровищам на: {results}.",
+      "failure": "У {input} нет доступа к сокровищам."
+    },
+    {
+      "regex": "Какой корабль хорошо укомплектован\\?",
+      "query_template": "well_equipped_ship(Ship)",
+      "success": "Хорошо укомплектованные корабли: {results}.",
+      "failure": "Ни один корабль не укомплектован полностью."
+    },
+    {
+      "regex": "Кто может использовать ([\\w\\s']+)[\\?\\.]",
+      "query_template": "can_use(Pirate, '{0}')",
+      "success": "Могут использовать {input}: {results}.",
+      "failure": "Никто не может использовать {input}.",
+      "translate": true
+    },
+    {
+      "regex": "Я - ([\\w\\s']+)[\\.!] Куда плыть за сокровищами\\?",
+      "query_template": "available_treasures_for_pirate('{0}', Island, Treasure)",
+      "success": "Рекомендую плыть на {results}.",
+      "failure": "К сожалению, для вас нет безопасного доступа к сокровищам.",
+      "formatter": "treasure_islands"
+    },
+    {
+      "regex": "Я - ([\\w\\s']+)[\\.!] Ждёт ли меня опасность на ([\\w\\s']+)[\\?\\.]",
+      "query_template": "dangerous_islands_for_pirate('{0}', '{1}')",
+      "success": "Да, на {input1} вас ждёт опасность.",
+      "failure": "Нет, {input1} безопасен для вас."
+    },
+    {
+      "regex": "Хочу найти союзника для поиска сокровищ[\\.!] К кому обратиться\\?",
+      "query_template": "pirate(Pirate), potential_mission_allies(Pirate, Ally, Island)",
+      "success": "Обратитесь к: {results}.",
+      "failure": "Подходящих союзников не найдено.",
+      "formatter": "allies"
+    },
+    {
+      "regex": "Какие безопасные острова с сокровищами для ([\\w\\s']+)[\\?\\.]",
+      "query_template": "safe_island_for_pirate('{0}', Island), island_has_treasure(Island, Treasure)",
+      "success": "Безопасные острова с сокровищами: {results}.",
+      "failure": "Безопасных островов с сокровищами для {input} не найдено.",
+      "formatter": "safe_treasure_islands"
+    },
+    {
+      "regex": "Кто готов к плаванию и может атаковать корабли\\?",
+      "query_template": "pirate(Pirate), ready_for_voyage(Pirate), can_attack_ship(Pirate)",
+      "success": "Готовы к плаванию и могут атаковать: {results}.",
+      "failure": "Таких пиратов нет."
+    }
+  ]
+}
